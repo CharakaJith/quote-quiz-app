@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using server.Models;
 
 namespace server.Data
 {
@@ -8,5 +9,7 @@ namespace server.Data
             : base(options)
         {
         }
+
+        public DbSet<Admin> Admins { get; set; }
     }
 }
