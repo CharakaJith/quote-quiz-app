@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using server.Data;
+using server.Data.Seeds;
 using server.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,12 +19,15 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
 
     try
     {
         if (db.Database.CanConnect())
         {
             Console.WriteLine(Messages.DbConnectionSuccess);
+
+            AdminSeed.Seed(db, config);
         }
         else
         {
