@@ -11,5 +11,8 @@ namespace server.Helpers
         public const string AdminConfigMissing = "Initial admin {0} not found in config!";
         public const string AdminCreated = "Initial admin seeded successfully!";
         public const string AdminExists = "Admin already exists, skipping seeding!";
+
+        // server error
+        public const string ServerError = "Internal server error. Please try again.";
     }
 }

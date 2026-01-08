@@ -1,22 +1,29 @@
-using System.Security.Cryptography;
-using System.Text;
+using BCrypt.Net;
 
 namespace server.Helpers
 {
     public static class PasswordHelpers
     {
         /// <summary>
-        /// Hashes a plain-text password using SHA256 and returns a Base64 string.
+        /// Hashes a plain-text password using bcrypt.
         /// </summary>
         /// <param name="password">The plain text password to hash</param>
-        /// <returns>Base64-encoded SHA256 hash of the password</returns>
+        /// <returns>Hashed password (includes salt)</returns>
         public static string HashPassword(string password)
         {
-            using var sha256 = SHA256.Create();
-            var bytes = Encoding.UTF8.GetBytes(password);
-            var hash = sha256.ComputeHash(bytes);
+            return BCrypt.Net.BCrypt.HashPassword(password);
+        }
 
-            return Convert.ToBase64String(hash);
+
+        /// <summary>
+        /// Verifies a plain-text password against a stored bcrypt hash.
+        /// </summary>
+        /// <param name="password">The plain text password to verify</param>
+        /// <param name="passwordHash">Hashed password saved in the database</param>
+        /// <returns>True if the password matches the hash, false otherwise</returns>
+        public static bool VerifyPassword(string password, string passwordHash)
+        {
+            return BCrypt.Net.BCrypt.Verify(password, passwordHash);
         }
     }
 }
